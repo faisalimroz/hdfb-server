@@ -1,0 +1,19 @@
+process.env.NODE_ENV = 'test';
+process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/hdfb_test';
+process.env.JWT_SECRET = 'super_secret_test_key_at_least_32_characters_long';
+process.env.APP_BASE_URL = 'http://localhost:5000';
+process.env.FRONTEND_URL = 'http://localhost:3000';
+process.env.SSLCOMMERZ_STORE_ID = 'test_store';
+process.env.SSLCOMMERZ_STORE_PASSWD = 'test_passwd';
+process.env.SSLCOMMERZ_IS_LIVE = 'false';
+process.env.BKASH_APP_KEY = 'bkash_key';
+process.env.BKASH_APP_SECRET = 'bkash_secret';
+process.env.BKASH_USERNAME = 'bkash_user';
+process.env.BKASH_PASSWORD = 'bkash_password';
+process.env.BKASH_BASE_URL = 'https://tokenized.sandbox.bka.sh/v1.2.0-beta';
+process.env.BANGLA_QR_MODE = 'direct';
+process.env.BANGLA_QR_MERCHANT_ID = 'bqr_merchant';
+process.env.BANGLA_QR_API_KEY = 'bqr_api_key';
+process.env.BANGLA_QR_WEBHOOK_SECRET = 'bqr_webhook_secret';
+process.env.BANGLA_QR_BASE_URL = 'https://sandbox.banglaqr.test/api/v1';
+
