@@ -14,7 +14,11 @@ export function createApp(): Application {
 
   app.set('trust proxy', 1);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    })
+  );
 
   const allowedOrigins = env.CORS_ORIGIN.split(',')
     .map((o) => o.trim())
