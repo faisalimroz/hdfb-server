@@ -188,7 +188,7 @@ export const impactStatPatchSchema = withPairedBilingualPatchCheck(
   [['label_en', 'label_bn']]
 );
 
-// 7. Partner (Image-only, minimum 5 active partner images)
+// 7. Partner (Image-only, minimum 6 active partner images)
 export const partnerCreateSchema = z.object({
   logoUrl: nonBlank('logoUrl'),
   order: z.coerce.number().int().default(0),
@@ -203,11 +203,11 @@ export const partnersBulkSaveSchema = z
   })
   .superRefine((data, ctx) => {
     const activeCount = data.partners.filter((p) => p.isActive !== false).length;
-    if (activeCount < 5) {
+    if (activeCount < 6) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['partners'],
-        message: 'At least 5 partner images must be uploaded.',
+        message: 'At least 6 partner images must be uploaded.',
       });
     }
   });
@@ -236,11 +236,15 @@ export const galleryCreateSchema = z.object({
   caption_bn: nonBlank('caption_bn'),
   imageUrl: nonBlank('imageUrl'),
   categoryTag: nonBlank('categoryTag'),
+  categoryTag_bn: nonBlank('categoryTag_bn'),
 });
 
 export const galleryPatchSchema = withPairedBilingualPatchCheck(
   galleryCreateSchema.partial(),
-  [['caption_en', 'caption_bn']]
+  [
+    ['caption_en', 'caption_bn'],
+    ['categoryTag', 'categoryTag_bn'],
+  ]
 );
 
 // 10. Career

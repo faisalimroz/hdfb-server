@@ -5,6 +5,7 @@ export interface IGalleryPhoto extends Document {
   caption_bn: string;
   imageUrl: string;
   categoryTag: string;
+  categoryTag_bn?: string;
   createdAt: Date;
 }
 
@@ -14,6 +15,7 @@ const galleryPhotoSchema = new Schema<IGalleryPhoto>(
     caption_bn: { type: String, required: true, trim: true },
     imageUrl: { type: String, required: true, trim: true },
     categoryTag: { type: String, required: true, trim: true },
+    categoryTag_bn: { type: String, trim: true, default: '' },
   },
   {
     timestamps: { createdAt: true, updatedAt: false },
@@ -23,4 +25,3 @@ const galleryPhotoSchema = new Schema<IGalleryPhoto>(
 galleryPhotoSchema.index({ categoryTag: 1, createdAt: -1 });
 
 export const GalleryPhoto = mongoose.model<IGalleryPhoto>('GalleryPhoto', galleryPhotoSchema);
-

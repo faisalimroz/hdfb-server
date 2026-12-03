@@ -382,7 +382,7 @@ export async function seedDemoContent(): Promise<void> {
     console.log('[Seed] Created 8 Stories (2 per storyType)');
   }
 
-  // 5. Our Trusted Partners (5 image-only partner logos to satisfy minimum 5 rule)
+  // 5. Our Trusted Partners (6 image-only partner logos to satisfy minimum 6 rule)
   if ((await Partner.countDocuments()) === 0) {
     await Partner.insertMany([
       { logoUrl: '/uploads/seed/partner-1.svg', order: 1, isActive: true },
@@ -390,8 +390,9 @@ export async function seedDemoContent(): Promise<void> {
       { logoUrl: '/uploads/seed/partner-3.svg', order: 3, isActive: true },
       { logoUrl: '/uploads/seed/partner-4.svg', order: 4, isActive: true },
       { logoUrl: '/uploads/seed/partner-5.svg', order: 5, isActive: true },
+      { logoUrl: '/uploads/seed/partner-6.svg', order: 6, isActive: true },
     ]);
-    console.log('[Seed] Created 5 image-only Partners');
+    console.log('[Seed] Created 6 image-only Partners');
   }
 
   // 6. MoU Signings (3 bilingual MoU records)
@@ -445,36 +446,42 @@ export async function seedDemoContent(): Promise<void> {
         caption_bn: 'কুড়িগ্রামের চরাঞ্চলে শীতবস্ত্র ও কম্বল বিতরণ',
         imageUrl: '/uploads/seed/gallery-1.svg',
         categoryTag: 'Winter Relief',
+        categoryTag_bn: 'শীতবস্ত্র সহায়তা',
       },
       {
         caption_en: 'Children exploring newly donated storybooks in Rajshahi',
         caption_bn: 'রাজশাহীর বিদ্যালয়ে নতুন গল্পের বই নিয়ে শিক্ষার্থীদের উচ্ছ্বাস',
         imageUrl: '/uploads/seed/gallery-2.svg',
         categoryTag: 'Education',
+        categoryTag_bn: 'শিক্ষা',
       },
       {
         caption_en: 'Women entrepreneurship & tailoring skills session in Sylhet',
         caption_bn: 'সিলেটে নারীদের আত্মকর্মসংস্থান ও সেলাই প্রশিক্ষণ কর্মশালা',
         imageUrl: '/uploads/seed/gallery-3.svg',
         categoryTag: 'Empowerment',
+        categoryTag_bn: 'নারীর ক্ষমতায়ন',
       },
       {
         caption_en: 'Free primary health screening camp in Barishal',
         caption_bn: 'বরিশালে বিনামূল্যে প্রাথমিক স্বাস্থ্যসেবা ক্যাম্প',
         imageUrl: '/uploads/seed/gallery-4.svg',
         categoryTag: 'Healthcare',
+        categoryTag_bn: 'স্বাস্থ্যসেবা',
       },
       {
         caption_en: 'Youth volunteers planting coastal saplings in Satkhira',
         caption_bn: 'সাতক্ষীরায় তরুণ স্বেচ্ছাসেবকদের উপকূলীয় বৃক্ষরোপণ কর্মসূচি',
         imageUrl: '/uploads/seed/gallery-5.svg',
         categoryTag: 'Climate',
+        categoryTag_bn: 'জলবায়ু',
       },
       {
         caption_en: 'Volunteers packing Ramadan Upohar family food boxes in Dhaka',
         caption_bn: 'ঢাকায় রমজান উপহারের খাদ্যসামগ্রী প্যাকেজিং করছেন স্বেচ্ছাসেবকরা',
         imageUrl: '/uploads/seed/gallery-6.svg',
         categoryTag: 'Ramadan Relief',
+        categoryTag_bn: 'রমজান সহায়তা',
       },
     ]);
     console.log('[Seed] Created 6 GalleryPhotos');

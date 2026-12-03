@@ -89,8 +89,8 @@ export const partnerCrud = createCrudHandlers({
         _id: { $ne: existing._id },
         isActive: true,
       });
-      if (remainingActive < 5) {
-        throw new AppError('At least 5 partner images must be uploaded.', 400);
+      if (remainingActive < 6) {
+        throw new AppError('At least 6 partner images must be uploaded.', 400);
       }
     }
     return payload;
@@ -112,8 +112,8 @@ export async function deletePartnerChecked(
         _id: { $ne: target._id },
         isActive: true,
       });
-      if (remainingActive < 5) {
-        throw new AppError('At least 5 partner images must be uploaded.', 400);
+      if (remainingActive < 6) {
+        throw new AppError('At least 6 partner images must be uploaded.', 400);
       }
     }
     await Partner.findByIdAndDelete(req.params.id);
@@ -137,9 +137,9 @@ export async function savePartnersBulk(
     };
 
     const activeCount = partners.filter((p) => p.isActive !== false).length;
-    if (activeCount < 5) {
-      throw new AppError('At least 5 partner images must be uploaded.', 400, [
-        { field: 'partners', message: 'At least 5 partner images must be uploaded.' },
+    if (activeCount < 6) {
+      throw new AppError('At least 6 partner images must be uploaded.', 400, [
+        { field: 'partners', message: 'At least 6 partner images must be uploaded.' },
       ]);
     }
 

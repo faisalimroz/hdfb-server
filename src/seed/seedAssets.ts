@@ -84,6 +84,7 @@ export function ensureSeedAssets(): void {
     'partner-3.svg': buildPartnerLogoSvg('Shiksha Trust', '#2563eb'),
     'partner-4.svg': buildPartnerLogoSvg('Bengal Med', '#0284c7'),
     'partner-5.svg': buildPartnerLogoSvg('Hope Foundation', '#0F294A'),
+    'partner-6.svg': buildPartnerLogoSvg('Unity Relief', '#0ea5e9'),
     'mou-1.svg': buildBannerSvg('MoU: Education Alliance', 'HDFB & Shiksha Trust', '#3399ff', '#0F294A'),
     'mou-2.svg': buildBannerSvg('MoU: Mobile Health Clinics', 'HDFB & Bengal Med', '#0284c7', '#0F294A'),
     'mou-3.svg': buildBannerSvg('MoU: Coastal Climate Fund', 'HDFB & GreenDelta Aid', '#0ea5e9', '#0F294A'),

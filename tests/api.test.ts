@@ -556,7 +556,7 @@ describe('HDFB REST API Backend Verification', () => {
       expect(targetRes.status).toBe(200);
     });
 
-    it('rejects saving partners bulk with fewer than 5 images and accepts 5+ image-only partners', async () => {
+    it('rejects saving partners bulk with fewer than 6 images and accepts 6+ image-only partners', async () => {
       mockFindByIdLean(Admin, {
         _id: adminId,
         name: 'Super Admin',
@@ -578,12 +578,13 @@ describe('HDFB REST API Backend Verification', () => {
             { logoUrl: '/uploads/seed/partner-2.svg', order: 1, isActive: true },
             { logoUrl: '/uploads/seed/partner-3.svg', order: 2, isActive: true },
             { logoUrl: '/uploads/seed/partner-4.svg', order: 3, isActive: true },
+            { logoUrl: '/uploads/seed/partner-5.svg', order: 4, isActive: true },
           ],
         });
 
       expect(failRes.status).toBe(400);
       expect(JSON.stringify(failRes.body)).toContain(
-        'At least 5 partner images must be uploaded.'
+        'At least 6 partner images must be uploaded.'
       );
 
       vi.spyOn(Partner, 'deleteMany').mockResolvedValue({ deletedCount: 0 } as any);
@@ -593,6 +594,7 @@ describe('HDFB REST API Backend Verification', () => {
         { logoUrl: '/uploads/seed/partner-3.svg', order: 2, isActive: true },
         { logoUrl: '/uploads/seed/partner-4.svg', order: 3, isActive: true },
         { logoUrl: '/uploads/seed/partner-5.svg', order: 4, isActive: true },
+        { logoUrl: '/uploads/seed/partner-6.svg', order: 5, isActive: true },
       ] as any);
 
       const okRes = await request(app)
@@ -605,11 +607,12 @@ describe('HDFB REST API Backend Verification', () => {
             { logoUrl: '/uploads/seed/partner-3.svg', order: 2, isActive: true },
             { logoUrl: '/uploads/seed/partner-4.svg', order: 3, isActive: true },
             { logoUrl: '/uploads/seed/partner-5.svg', order: 4, isActive: true },
+            { logoUrl: '/uploads/seed/partner-6.svg', order: 5, isActive: true },
           ],
         });
 
       expect(okRes.status).toBe(200);
-      expect(okRes.body.data).toHaveLength(5);
+      expect(okRes.body.data).toHaveLength(6);
     });
   });
 });
