@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node --security-revert=CVE-2023-46809 dist/server.js",
+    "start": "node dist/server.js",
     "seed": "tsx src/seed/index.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
